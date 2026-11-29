@@ -65,11 +65,8 @@
     <section class="categories">
 
         <div class="section-heading">
-
             <p class="eyebrow">EXPLORE THE WORDS</p>
-
             <h2>Poetry Categories</h2>
-
         </div>
 
         <div class="category-grid">
@@ -134,26 +131,25 @@
         <div class="filter-buttons">
 
             <button class="filter-btn active" data-filter="All">All</button>
-
             <button class="filter-btn" data-filter="Love">Love</button>
-
             <button class="filter-btn" data-filter="Sad">Sad</button>
-
             <button class="filter-btn" data-filter="Urdu">Urdu</button>
-
             <button class="filter-btn" data-filter="English">English</button>
 
         </div>
 
-               <p id="loadingMessage" class="empty-message" hidden>
+        <p id="loadingMessage" class="empty-message" hidden>
             Loading poetry...
         </p>
 
         <div class="poetry-grid" id="poetryGrid">
-            <!-- Static Poems for Google SEO (Replaced automatically when Firebase loads) -->
+
+            <!-- STATIC POEMS -->
+
             <article class="poetry-card">
                 <span class="poetry-category">Urdu Poetry</span>
                 <h3>Teri Yaad Ka Safar</h3>
+
                 <p class="urdu-text">
                     Khamosh raaton mein jab chaand muskuraata hai,<br>
                     Tere khayalon ka ek silsila sa chal jaata hai.<br>
@@ -165,6 +161,7 @@
             <article class="poetry-card">
                 <span class="poetry-category">Sad Poetry</span>
                 <h3>Adhoori Baatein</h3>
+
                 <p class="urdu-text">
                     Kuch baatein dil mein hi reh jaayein to achha hai,<br>
                     Har dard lafzon mein bayan ho yeh zaroori to nahi.<br>
@@ -176,6 +173,7 @@
             <article class="poetry-card">
                 <span class="poetry-category">English Poetry</span>
                 <h3>Whispers of the Heart</h3>
+
                 <p>
                     In the quiet corners of my mind, your memory stays,<br>
                     Like gentle sunlight warming up the coldest days.<br>
@@ -183,56 +181,59 @@
                     You are the sweetest verse that time will never fade.
                 </p>
             </article>
+
         </div>
 
         <p class="empty-message" id="emptyMessage" hidden>
             No poetry found.
         </p>
 
+    </section>
+
+
+    <!-- NOVELS SECTION -->
+
+    <section class="novels-section" id="novels">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">STORIES THAT LIVE FOREVER</p>
+
+            <h2>My Novels</h2>
+
+            <p>Discover stories, characters and emotions.</p>
+
+        </div>
+
+        <div class="novel-grid" id="novelGrid">
+            <p class="empty-message">Loading novels...</p>
+        </div>
+
+        <p class="empty-message" id="novelEmptyMessage" hidden>
+            No novels published yet.
         </p>
 
     </section>
 
-<!-- NOVELS SECTION -->
 
-<section class="novels-section" id="novels">
-
-    <div class="section-heading">
-        <p class="eyebrow">STORIES THAT LIVE FOREVER</p>
-        <h2>My Novels</h2>
-        <p>Discover stories, characters and emotions.</p>
-    </div>
-
-    <div class="novel-grid" id="novelGrid">
-        <p class="empty-message">Loading novels...</p>
-    </div>
-
-    <p class="empty-message" id="novelEmptyMessage" hidden>
-        No novels published yet.
-    </p>
-
-</section>
     <!-- ABOUT SECTION -->
 
-   <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
 
-<section class="about-section" id="about">
+        <p class="eyebrow">ABOUT THE AUTHOR</p>
 
-    <p class="eyebrow">ABOUT THE AUTHOR</p>
+        <div class="author-photo">
+            <img src="muzamil..jpg" alt="Muzamil Writer">
+        </div>
 
-    <div class="author-photo">
-        <img src="muzamil..jpg" alt="Muzamil Writer">
-    </div>
+        <h2>Muzamil Writer</h2>
 
-    <h2>Muzamil Writer</h2>
+        <p>
+            Welcome to my world of words. This website is a place
+            where poetry, stories and emotions come together.
+            Read, explore and enjoy my writing.
+        </p>
 
-    <p>
-        Welcome to my world of words. This website is a place
-        where poetry, stories and emotions come together.
-        Read, explore and enjoy my writing.
-    </p>
-
-</section>
     </section>
 
 </main>
@@ -334,39 +335,25 @@ async function loadPoetry() {
 
     try {
 
-        // Only load published poems from Firebase
-
         const poemsQuery = query(
-
             collection(db, "poems"),
-
             where("published", "==", true)
-
         );
-
 
         const snapshot = await getDocs(poemsQuery);
 
-
         allPoetry = [];
-
 
         snapshot.forEach((document) => {
 
             const poem = document.data();
 
             allPoetry.push({
-
                 id: document.id,
-
                 ...poem
-
             });
 
         });
-
-
-        // Sort latest poetry first
 
         allPoetry.sort((a, b) => {
 
@@ -378,16 +365,11 @@ async function loadPoetry() {
 
         });
 
-
         loadingMessage.hidden = true;
 
         displayPoetry();
 
-
         console.log("Published poetry loaded:", allPoetry.length);
-
-        console.log("Poetry data:", allPoetry);
-
 
     } catch (error) {
 
@@ -409,44 +391,29 @@ function displayPoetry() {
 
     poetryGrid.replaceChildren();
 
-
     const searchText = searchInput.value.toLowerCase().trim();
-
 
     const filteredPoetry = allPoetry.filter((poem) => {
 
-
         const categoryMatch =
-
             selectedCategory === "All" ||
-
             poem.category === selectedCategory;
 
-
         const searchMatch =
-
             (poem.title || "").toLowerCase().includes(searchText) ||
-
             (poem.content || "").toLowerCase().includes(searchText);
-
 
         return categoryMatch && searchMatch;
 
     });
 
-
     emptyMessage.hidden = filteredPoetry.length !== 0;
 
-
     filteredPoetry.forEach((poem) => {
-
 
         const card = document.createElement("article");
 
         card.className = "poetry-card";
-
-
-        // CATEGORY
 
         const category = document.createElement("span");
 
@@ -455,18 +422,11 @@ function displayPoetry() {
         category.textContent =
             (poem.category || "Poetry") + " POETRY";
 
-
-        // TITLE
-
         const title = document.createElement("h3");
 
         title.textContent = poem.title || "Untitled";
 
-
-        // CONTENT
-
         const content = document.createElement("p");
-
 
         if (poem.category === "Urdu") {
 
@@ -480,38 +440,24 @@ function displayPoetry() {
 
         }
 
-
         content.style.whiteSpace = "pre-wrap";
 
         content.textContent = poem.content || "";
 
+        const author = document.createElement("span");
 
-        // AUTHOR
+        author.className = "author";
 
-const author = document.createElement("span");
-
-author.className = "author";
-
-author.textContent = "By Muzamil";
-
-
-        // ADD TO CARD
+        author.textContent = "By Muzamil";
 
         card.append(
-
             category,
-
             title,
-
             content,
-
             author
-
         );
 
-
         poetryGrid.appendChild(card);
-
 
     });
 
@@ -521,22 +467,16 @@ author.textContent = "By Muzamil";
 /* SEARCH BUTTON */
 
 document.getElementById("searchButton").addEventListener(
-
     "click",
-
     displayPoetry
-
 );
 
 
 /* LIVE SEARCH */
 
 searchInput.addEventListener(
-
     "input",
-
     displayPoetry
-
 );
 
 
@@ -544,25 +484,17 @@ searchInput.addEventListener(
 
 document.querySelectorAll(".filter-btn").forEach((button) => {
 
-
     button.addEventListener("click", () => {
-
 
         selectedCategory = button.dataset.filter;
 
-
         document.querySelectorAll(".filter-btn").forEach((btn) => {
-
             btn.classList.remove("active");
-
         });
-
 
         button.classList.add("active");
 
-
         displayPoetry();
-
 
     });
 
@@ -573,41 +505,38 @@ document.querySelectorAll(".filter-btn").forEach((button) => {
 
 document.querySelectorAll(".category-card").forEach((card) => {
 
-
     card.addEventListener("click", () => {
 
-
         selectedCategory = card.dataset.category;
-
 
         document.querySelectorAll(".filter-btn").forEach((button) => {
 
             button.classList.toggle(
-
                 "active",
-
                 button.dataset.filter === selectedCategory
-
             );
 
         });
 
-
         displayPoetry();
-
 
     });
 
 });
+
 
 /* LOAD PUBLISHED NOVELS */
 
 async function loadNovels() {
 
     const novelGrid = document.getElementById("novelGrid");
-    const novelEmptyMessage = document.getElementById("novelEmptyMessage");
+
+    const novelEmptyMessage =
+        document.getElementById("novelEmptyMessage");
 
     novelGrid.innerHTML = "<p>Loading novels...</p>";
+
+    novelEmptyMessage.hidden = true;
 
     try {
 
@@ -621,71 +550,105 @@ async function loadNovels() {
         novelGrid.replaceChildren();
 
         if (novelsSnapshot.empty) {
-            novelEmptyMessage.hidden = false;
-            return;
-        }
 
-        novelEmptyMessage.hidden = true;
+            novelEmptyMessage.hidden = false;
+
+            return;
+
+        }
 
         const novels = [];
 
         novelsSnapshot.forEach((doc) => {
+
             novels.push({
                 id: doc.id,
                 ...doc.data()
             });
+
         });
 
         novels.sort((a, b) => {
+
             const dateA = a.createdAt?.toMillis?.() || 0;
+
             const dateB = b.createdAt?.toMillis?.() || 0;
+
             return dateB - dateA;
+
         });
+
+
+        /* DISPLAY NOVELS */
 
         for (const novel of novels) {
 
             const card = document.createElement("div");
+
             card.className = "novel-card";
 
             const cover = document.createElement("div");
+
             cover.className = "novel-cover";
 
             if (novel.cover) {
 
                 const img = document.createElement("img");
+
                 img.src = novel.cover;
+
                 img.alt = novel.title || "Novel cover";
+
                 img.style.width = "100%";
+
                 img.style.height = "100%";
+
                 img.style.objectFit = "cover";
 
                 cover.appendChild(img);
 
             } else {
+
                 cover.textContent = "📖";
+
             }
+
+
+            /* NOVEL INFORMATION */
 
             const info = document.createElement("div");
 
             const title = document.createElement("h3");
+
             title.textContent = novel.title || "Untitled Novel";
 
             const description = document.createElement("p");
+
             description.textContent = novel.description || "";
 
             const author = document.createElement("p");
-            author.textContent = "By " + (novel.author || "Muzamil Writer");
+
+            author.textContent =
+                "By " + (novel.author || "Muzamil Writer");
 
             info.append(title, description, author);
 
             card.append(cover, info);
 
-            /* LOAD NOVEL CHAPTERS */
+
+            /* LOAD CHAPTERS FROM NESTED COLLECTION */
 
             const chaptersQuery = query(
-                collection(db, "chapters"),
-                where("novelId", "==", novel.id),
+
+                collection(
+                    db,
+                    "novels",
+                    novel.id,
+                    "chapters"
+                ),
+
                 where("published", "==", true)
+
             );
 
             const chaptersSnapshot = await getDocs(chaptersQuery);
@@ -693,29 +656,45 @@ async function loadNovels() {
             const chapters = [];
 
             chaptersSnapshot.forEach((doc) => {
+
                 chapters.push({
                     id: doc.id,
                     ...doc.data()
                 });
+
             });
 
-            chapters.sort((a, b) =>
-                (a.chapterNumber || 0) - (b.chapterNumber || 0)
-            );
+
+            /* SORT CHAPTERS */
+
+            chapters.sort((a, b) => {
+
+                return (a.chapterNumber || 0) -
+                       (b.chapterNumber || 0);
+
+            });
+
+
+            /* DISPLAY CHAPTERS */
 
             if (chapters.length > 0) {
 
-                const chapterHeading = document.createElement("h4");
+                const chapterHeading =
+                    document.createElement("h4");
+
                 chapterHeading.textContent = "Novel Chapters";
 
                 card.appendChild(chapterHeading);
 
                 chapters.forEach((chapter) => {
 
-                    const details = document.createElement("details");
+                    const details =
+                        document.createElement("details");
+
                     details.style.marginTop = "10px";
 
-                    const summary = document.createElement("summary");
+                    const summary =
+                        document.createElement("summary");
 
                     summary.textContent =
                         "Chapter " +
@@ -723,20 +702,29 @@ async function loadNovels() {
                         ": " +
                         (chapter.title || "Untitled");
 
-                    const content = document.createElement("p");
+                    const content =
+                        document.createElement("p");
+
                     content.textContent = chapter.content || "";
+
                     content.style.whiteSpace = "pre-wrap";
+
                     content.style.marginTop = "12px";
 
                     details.append(summary, content);
+
                     card.appendChild(details);
 
                 });
 
             } else {
 
-                const noChapters = document.createElement("p");
-                noChapters.textContent = "No chapters published yet.";
+                const noChapters =
+                    document.createElement("p");
+
+                noChapters.textContent =
+                    "No chapters published yet.";
+
                 card.appendChild(noChapters);
 
             }
@@ -745,7 +733,10 @@ async function loadNovels() {
 
         }
 
-        console.log("Published novels loaded:", novels.length);
+        console.log(
+            "Published novels loaded:",
+            novels.length
+        );
 
     } catch (error) {
 
@@ -757,9 +748,12 @@ async function loadNovels() {
     }
 
 }
+
+
 /* START WEBSITE */
 
 loadPoetry();
+
 loadNovels();
 
 </script>
