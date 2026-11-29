@@ -145,14 +145,50 @@
 
         </div>
 
-        <p id="loadingMessage" class="empty-message">
+               <p id="loadingMessage" class="empty-message" hidden>
             Loading poetry...
         </p>
 
-        <div class="poetry-grid" id="poetryGrid"></div>
+        <div class="poetry-grid" id="poetryGrid">
+            <!-- Static Poems for Google SEO (Replaced automatically when Firebase loads) -->
+            <article class="poetry-card">
+                <span class="poetry-category">Urdu Poetry</span>
+                <h3>Teri Yaad Ka Safar</h3>
+                <p class="urdu-text">
+                    Khamosh raaton mein jab chaand muskuraata hai,<br>
+                    Tere khayalon ka ek silsila sa chal jaata hai.<br>
+                    Lafz kam par jaate hain teri tareef mein,<br>
+                    Bas dil ki har dhadkan mein tera hi naam aata hai.
+                </p>
+            </article>
+
+            <article class="poetry-card">
+                <span class="poetry-category">Sad Poetry</span>
+                <h3>Adhoori Baatein</h3>
+                <p class="urdu-text">
+                    Kuch baatein dil mein hi reh jaayein to achha hai,<br>
+                    Har dard lafzon mein bayan ho yeh zaroori to nahi.<br>
+                    Hum ne chaha tha jinhein apni zindagi se badh kar,<br>
+                    Un ke liye hum khaas hon yeh zaroori to nahi.
+                </p>
+            </article>
+
+            <article class="poetry-card">
+                <span class="poetry-category">English Poetry</span>
+                <h3>Whispers of the Heart</h3>
+                <p>
+                    In the quiet corners of my mind, your memory stays,<br>
+                    Like gentle sunlight warming up the coldest days.<br>
+                    No distance can erase the bond our souls have made,<br>
+                    You are the sweetest verse that time will never fade.
+                </p>
+            </article>
+        </div>
 
         <p class="empty-message" id="emptyMessage" hidden>
             No poetry found.
+        </p>
+
         </p>
 
     </section>
