@@ -600,11 +600,167 @@ document.querySelectorAll(".category-card").forEach((card) => {
 
 });
 
+/* LOAD PUBLISHED NOVELS */
 
+async function loadNovels() {
+
+    const novelGrid = document.getElementById("novelGrid");
+    const novelEmptyMessage = document.getElementById("novelEmptyMessage");
+
+    novelGrid.innerHTML = "<p>Loading novels...</p>";
+
+    try {
+
+        const novelsQuery = query(
+            collection(db, "novels"),
+            where("published", "==", true)
+        );
+
+        const novelsSnapshot = await getDocs(novelsQuery);
+
+        novelGrid.replaceChildren();
+
+        if (novelsSnapshot.empty) {
+            novelEmptyMessage.hidden = false;
+            return;
+        }
+
+        novelEmptyMessage.hidden = true;
+
+        const novels = [];
+
+        novelsSnapshot.forEach((doc) => {
+            novels.push({
+                id: doc.id,
+                ...doc.data()
+            });
+        });
+
+        novels.sort((a, b) => {
+            const dateA = a.createdAt?.toMillis?.() || 0;
+            const dateB = b.createdAt?.toMillis?.() || 0;
+            return dateB - dateA;
+        });
+
+        for (const novel of novels) {
+
+            const card = document.createElement("div");
+            card.className = "novel-card";
+
+            const cover = document.createElement("div");
+            cover.className = "novel-cover";
+
+            if (novel.cover) {
+
+                const img = document.createElement("img");
+                img.src = novel.cover;
+                img.alt = novel.title || "Novel cover";
+                img.style.width = "100%";
+                img.style.height = "100%";
+                img.style.objectFit = "cover";
+
+                cover.appendChild(img);
+
+            } else {
+                cover.textContent = "📖";
+            }
+
+            const info = document.createElement("div");
+
+            const title = document.createElement("h3");
+            title.textContent = novel.title || "Untitled Novel";
+
+            const description = document.createElement("p");
+            description.textContent = novel.description || "";
+
+            const author = document.createElement("p");
+            author.textContent = "By " + (novel.author || "Muzamil Writer");
+
+            info.append(title, description, author);
+
+            card.append(cover, info);
+
+            /* LOAD NOVEL CHAPTERS */
+
+            const chaptersQuery = query(
+                collection(db, "chapters"),
+                where("novelId", "==", novel.id),
+                where("published", "==", true)
+            );
+
+            const chaptersSnapshot = await getDocs(chaptersQuery);
+
+            const chapters = [];
+
+            chaptersSnapshot.forEach((doc) => {
+                chapters.push({
+                    id: doc.id,
+                    ...doc.data()
+                });
+            });
+
+            chapters.sort((a, b) =>
+                (a.chapterNumber || 0) - (b.chapterNumber || 0)
+            );
+
+            if (chapters.length > 0) {
+
+                const chapterHeading = document.createElement("h4");
+                chapterHeading.textContent = "Novel Chapters";
+
+                card.appendChild(chapterHeading);
+
+                chapters.forEach((chapter) => {
+
+                    const details = document.createElement("details");
+                    details.style.marginTop = "10px";
+
+                    const summary = document.createElement("summary");
+
+                    summary.textContent =
+                        "Chapter " +
+                        (chapter.chapterNumber || "") +
+                        ": " +
+                        (chapter.title || "Untitled");
+
+                    const content = document.createElement("p");
+                    content.textContent = chapter.content || "";
+                    content.style.whiteSpace = "pre-wrap";
+                    content.style.marginTop = "12px";
+
+                    details.append(summary, content);
+                    card.appendChild(details);
+
+                });
+
+            } else {
+
+                const noChapters = document.createElement("p");
+                noChapters.textContent = "No chapters published yet.";
+                card.appendChild(noChapters);
+
+            }
+
+            novelGrid.appendChild(card);
+
+        }
+
+        console.log("Published novels loaded:", novels.length);
+
+    } catch (error) {
+
+        novelGrid.innerHTML =
+            "<p>Unable to load novels. Please check Firebase settings and database rules.</p>";
+
+        console.error("Novel loading error:", error);
+
+    }
+
+}
 /* START WEBSITE */
 
 loadPoetry();
-
+loadNovels();
 
 </script>
 
