@@ -137,10 +137,6 @@
 
         </div>
 
-        <p id="loadingMessage" class="empty-message" hidden>
-            Loading poetry...
-        </p>
-
         <div class="poetry-grid" id="poetryGrid">
 
             <!-- STATIC POEMS -->
@@ -277,8 +273,6 @@ const db = getFirestore(app);
 
 const poetryGrid = document.getElementById("poetryGrid");
 
-const loadingMessage = document.getElementById("loadingMessage");
-
 const emptyMessage = document.getElementById("emptyMessage");
 
 const searchInput = document.getElementById("searchInput");
@@ -300,12 +294,6 @@ document.getElementById("currentYear").textContent =
 /* LOAD PUBLISHED POETRY */
 
 async function loadPoetry() {
-
-    loadingMessage.hidden = false;
-
-    loadingMessage.textContent = "Loading poetry...";
-
-    poetryGrid.replaceChildren();
 
     try {
 
@@ -339,20 +327,17 @@ async function loadPoetry() {
 
         });
 
-        loadingMessage.hidden = true;
-
         displayPoetry();
 
         console.log("Published poetry loaded:", allPoetry.length);
 
     } catch (error) {
 
-        loadingMessage.hidden = false;
-
-        loadingMessage.textContent =
-            "Unable to load poetry. Please check Firebase connection and database rules.";
-
         console.error("Firebase error:", error);
+
+        emptyMessage.hidden = false;
+
+        emptyMessage.textContent = "Unable to load poetry.";
 
     }
 
